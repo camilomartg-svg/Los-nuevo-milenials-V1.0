@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --color-tedi-void: #0D050E;
+  --color-tedi-plum: #4F0C38;
+  --color-tedi-magenta: #E13B82;
+  --color-tedi-orange: #FF5719;
+  --color-tedi-amber: #FF8238;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: #09040A;
+    color: #FFFFFF;
+  }
+}
+
+/* TEDI subtle halftone dot matrix texture inspired by the congress visual system */
+.tedi-dot-matrix-left {
+  background-image: radial-gradient(rgba(225, 59, 130, 0.34) 1.15px, transparent 1.15px);
+  background-size: 13px 13px;
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    transparent 100%
+  );
+}
+
+.tedi-dot-matrix-right {
+  background-image: radial-gradient(rgba(255, 110, 48, 0.34) 1.15px, transparent 1.15px);
+  background-size: 13px 13px;
+  mask-image: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.38) 48%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.38) 48%,
+    transparent 100%
+  );
+}
+
+/* Portrait seamless feathering into the TEDI dark obsidian/plum left canvas */
+.tedi-portrait-mask {
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.08) 14%,
+      rgba(0, 0, 0, 0.65) 34%,
+      rgba(0, 0, 0, 0.98) 52%,
+      rgba(0, 0, 0, 1) 100%
+    ),
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.25) 0%,
+      rgba(0, 0, 0, 0.92) 18%,
+      rgba(0, 0, 0, 1) 100%
+    );
+  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.08) 14%,
+    rgba(0, 0, 0, 0.65) 34%,
+    rgba(0, 0, 0, 0.98) 52%,
+    rgba(0, 0, 0, 1) 100%
+  );
+}
+
+/* Signature TEDI luminous orange display headline glow */
+.tedi-headline-glow {
+  text-shadow:
+    0 0 38px rgba(255, 87, 25, 0.38),
+    0 4px 18px rgba(15, 4, 14, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

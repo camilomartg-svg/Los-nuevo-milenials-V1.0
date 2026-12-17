@@ -1,0 +1,6 @@
+{
+  "name": "Los Nuevos Millennials — Conferencia IA | TEDI",
+  "description": "Portada de presentación para la conferencia Los Nuevos Millennials: La Generación de la IA y el Cambio de Paradigma en el Sector AECO — Congreso TEDI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
